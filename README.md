@@ -1,70 +1,51 @@
-# Getting Started with Create React App
+# fitness-tracker-frontend · 운동 기록 관리 웹
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+운동 기록과 목표를 관리하는 **React 웹 화면**입니다.
+백엔드 API는 [fitness-tracker](https://github.com/SinMinu/fitness-tracker)(Spring Boot)를 사용합니다.
 
-## Available Scripts
+## 화면 구성
 
-In the project directory, you can run:
+- **홈** — 오늘의 기록과 요약
+- **운동 기록** — 기록 추가·목록·상세·수정·삭제, 상세 페이지 SNS 공유(페이스북/트위터/라인)
+- **통계·분석** — 기간별(주/월/연) 통계, 칼로리 추이 차트(Chart.js), 운동 분석, 개인화 추천
+- **목표** — 목표 추가·수정·목록, 목표별 진행률과 진행 차트
+- **캘린더** — 날짜별 운동 기록 확인(react-calendar)
+- **회원** — 회원가입(다음 우편번호 검색으로 주소 입력), 로그인, 프로필 조회·수정, 비밀번호 변경
+- **자동 로그아웃** — 5분간 입력이 없으면 로그아웃
 
-### `npm start`
+## 기술 스택
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React 18 (Create React App), React Router 6
+- MUI 6 (@mui/material, icons), Chart.js + react-chartjs-2
+- axios, react-calendar, react-daum-postcode, react-share
+- STOMP/SockJS (백엔드 WebSocket 연결용)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 구조
 
-### `npm test`
+```
+src/
+├── App.js                 # 라우팅 (14개 화면)
+├── context/AuthContext.js # 로그인 상태·JWT 보관
+├── createTheme.js         # MUI 테마
+└── components/            # 화면·컴포넌트 22개
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 실행 방법
 
-### `npm run build`
+백엔드(`fitness-tracker`)를 먼저 `localhost:8080` 에서 띄운 뒤:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm start          # http://localhost:3000
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm run build      # 배포용 빌드
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+> API 주소는 컴포넌트에 `http://localhost:8080` 으로 지정되어 있습니다. 다른 서버에 붙일 때는 이 주소를 바꿔 주세요.
+> 구글맵 장소 검색은 `package.json` 의 proxy 설정을 사용합니다.
 
-### `npm run eject`
+## 참고
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- 로그인 토큰(JWT)은 `localStorage` 에 보관합니다.
