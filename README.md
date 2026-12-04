@@ -48,4 +48,5 @@ npm run build      # 배포용 빌드
 
 ## 참고
 
-- 로그인 토큰(JWT)은 `localStorage` 에 보관합니다.
+- 로그인 토큰(JWT)은 지금은 `localStorage` 에 보관합니다. XSS 위험을 줄이려면 운영 배포 시
+  httpOnly + Secure 쿠키로 옮기는 것이 권장됩니다. (백엔드는 `Authorization: Bearer` 헤더 방식을 함께 지원)
